@@ -259,7 +259,7 @@ export function EventLanding() {
           </div>
         </section>
 
-        <section id="products" className="bg-[#d7eef8] py-16 text-[#0d1117] md:py-24 dark:bg-[#071820] dark:text-white">
+        <section id="products" className="relative z-0 overflow-hidden bg-[#d7eef8] py-16 text-[#0d1117] md:py-24 dark:bg-[#071820] dark:text-white">
           <div className="mx-auto max-w-6xl px-4 sm:px-5">
             <p className="text-sm font-semibold tracking-wide text-[#0b6f9a] uppercase dark:text-[#8ec4e0]">
               Презентация программ
@@ -302,8 +302,8 @@ export function EventLanding() {
           </div>
         </section>
 
-        <section id="price" className="mx-auto max-w-6xl px-5 pb-20 md:pb-28">
-          <div className="grid items-start gap-6 lg:grid-cols-2">
+        <section id="price" className="relative z-10 bg-background pt-16 pb-20 md:pt-24 md:pb-28">
+          <div className="mx-auto grid max-w-6xl items-start gap-6 px-4 sm:px-5 lg:grid-cols-2">
             <div className="rounded-[32px] border border-border bg-[radial-gradient(circle_at_20%_0%,#a8cde2,transparent_46%),linear-gradient(165deg,#f3f3f3,#ffffff)] p-6 text-neutral-950 md:p-10 dark:bg-none dark:bg-card dark:text-foreground">
               <p className="text-sm text-neutral-600 dark:text-muted-foreground">Участие</p>
               <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-2">
@@ -361,9 +361,6 @@ export function EventLanding() {
             <p className="mt-2 max-w-sm text-sm leading-6 text-white/70">
               Платформа цифровых продуктов. Бизнес-бранч 19 декабря 2026, Минск.
             </p>
-            <a href="mailto:info@mbstart.com" className="mt-4 inline-block text-sm underline underline-offset-4">
-              info@mbstart.com
-            </a>
           </div>
           <div className="rounded-3xl bg-black px-4 py-3">
             <Image
