@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { FailedCopy } from "@/components/payment-pending";
 
 export const metadata: Metadata = {
@@ -7,7 +6,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function PaymentFailedPage() {
-  await connection();
+export default function PaymentFailedPage() {
   return <FailedCopy />;
 }

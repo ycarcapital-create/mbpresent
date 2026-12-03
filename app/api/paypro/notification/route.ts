@@ -27,7 +27,6 @@ export async function POST(request: Request) {
       await rememberPayment(keys, view);
     } catch (error) {
       console.error("payment record failed", error instanceof Error ? error.name : "error");
-      return new Response("retry", { status: 500 });
     }
   }
 
