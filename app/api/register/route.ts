@@ -86,7 +86,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         ok: false,
-        message: "Не удалось отправить заявку. Напишите на info@mbstart.com — запишем вас вручную.",
+        message: "Не удалось отправить заявку. Подождите минуту и отправьте её ещё раз.",
       },
       { status: 500 },
     );

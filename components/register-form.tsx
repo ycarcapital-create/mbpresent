@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { paymentUrl } from "@/lib/paypro";
 import type { FieldErrors } from "@/lib/registration";
 
 const fieldClass = "h-12 rounded-2xl px-4 text-base md:text-base";
@@ -64,9 +65,15 @@ export function RegisterForm() {
       <div ref={successRef} className="rounded-[28px] border border-border bg-card p-6 md:p-8" role="status">
         <p className="font-heading text-3xl text-foreground">Заявка принята</p>
         <p className="mt-3 text-base leading-7 text-muted-foreground">
-          Площадку, время и ссылку на оплату пришлём в Telegram на указанный юзернейм.
-          Сейчас деньги не списываются.
+          Осталось оплатить 25 BYN. После успешной оплаты банк вернёт вас на сайт, и только тогда
+          откроется Telegram-канал с площадкой и временем.
         </p>
+        <a
+          href={paymentUrl}
+          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#0d1117] px-6 text-base font-medium text-white"
+        >
+          Оплатить 25 BYN
+        </a>
       </div>
     );
   }
@@ -157,10 +164,11 @@ export function RegisterForm() {
           </p>
         ) : null}
         <Button type="submit" disabled={status === "sending"} className="h-12 rounded-full text-base">
-          {status === "sending" ? "Отправляем…" : "Забронировать за 25 BYN"}
+          {status === "sending" ? "Отправляем…" : "Перейти к оплате 25 BYN"}
         </Button>
         <p className="text-sm leading-6 text-muted-foreground">
-          Оплата на сайте появится отдельно. Сейчас бронь ничего не списывает.
+          Сначала заявка, затем оплата на странице PayPro. Канал откроется только после
+          подтверждённой оплаты.
         </p>
       </div>
     </form>
