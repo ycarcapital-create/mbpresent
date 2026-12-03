@@ -55,16 +55,16 @@ export function validateRegistration(
     errors.phone = "Укажите номер телефона";
   }
 
-  if (!/^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(telegram)) {
-    errors.telegram = "Укажите юзернейм Telegram, например kirill";
+  if (telegram && !/^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(telegram)) {
+    errors.telegram = "Если указываете юзернейм, напишите его как kirill";
   }
 
-  if (interest.length < 10 || interest.length > 800) {
-    errors.interest = "Коротко расскажите об интересе к ИИ — хотя бы пару фраз";
+  if (interest.length > 800) {
+    errors.interest = "Сократите текст до 800 символов";
   }
 
   if (input.consent !== true) {
-    errors.consent = "Нужно согласие, чтобы мы написали вам в Telegram";
+    errors.consent = "Нужно согласие, чтобы мы связались с вами по заявке";
   }
 
   if (Object.keys(errors).length > 0) {

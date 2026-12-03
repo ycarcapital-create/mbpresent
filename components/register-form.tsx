@@ -109,7 +109,7 @@ export function RegisterForm() {
             required
           />
         </Field>
-        <Field label="Юзернейм Telegram" htmlFor="telegram" error={errors.telegram}>
+        <Field label="Юзернейм Telegram (необязательно)" htmlFor="telegram" error={errors.telegram}>
           <Input
             id="telegram"
             name="telegram"
@@ -119,10 +119,9 @@ export function RegisterForm() {
             placeholder="@username"
             aria-invalid={Boolean(errors.telegram)}
             className={fieldClass}
-            required
           />
         </Field>
-        <Field label="Расскажите о своём интересе к ИИ" htmlFor="interest" error={errors.interest}>
+        <Field label="Расскажите о своём интересе к ИИ (необязательно)" htmlFor="interest" error={errors.interest}>
           <Textarea
             id="interest"
             name="interest"
@@ -131,7 +130,6 @@ export function RegisterForm() {
             placeholder="Например: хочу собирать визуал для клиентов и понять, с какого продукта начать"
             aria-invalid={Boolean(errors.interest)}
             className="min-h-32 rounded-2xl px-4 py-3 text-base md:text-base"
-            required
           />
         </Field>
         <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -154,7 +152,7 @@ export function RegisterForm() {
               className="mt-1 size-4 accent-foreground"
               required
             />
-            <span>Соглашаюсь, что организаторы напишут мне в Telegram по этой заявке.</span>
+            <span>Соглашаюсь, что организаторы свяжутся со мной по этой заявке.</span>
           </label>
           {errors.consent ? <p className="mt-2 text-sm text-destructive">{errors.consent}</p> : null}
         </div>

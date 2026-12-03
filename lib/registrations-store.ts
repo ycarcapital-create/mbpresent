@@ -35,8 +35,8 @@ export async function notifyTelegram(record: StoredRegistration) {
     "",
     `<b>ФИО:</b> ${escapeTelegram(record.name)}`,
     `<b>Телефон:</b> ${escapeTelegram(record.phone)}`,
-    `<b>Telegram:</b> @${escapeTelegram(record.telegram)}`,
-    `<b>Интерес к ИИ:</b> ${escapeTelegram(record.interest)}`,
+    `<b>Telegram:</b> ${record.telegram ? `@${escapeTelegram(record.telegram)}` : "не указан"}`,
+    `<b>Интерес к ИИ:</b> ${record.interest ? escapeTelegram(record.interest) : "не указан"}`,
     `<b>Время:</b> ${escapeTelegram(record.createdAt)}`,
   ].join("\n");
 
