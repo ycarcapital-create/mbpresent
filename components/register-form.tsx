@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { paymentUrl } from "@/lib/paypro";
 import type { FieldErrors } from "@/lib/registration";
 
 const fieldClass = "h-12 rounded-2xl px-4 text-base md:text-base";
@@ -19,14 +18,7 @@ export function RegisterForm() {
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const successRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (status === "done") {
-      successRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }, [status]);
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -44,38 +36,21 @@ export function RegisterForm() {
         ok?: boolean;
         message?: string;
         errors?: FieldErrors;
+        paymentUrl?: string;
       };
 
-      if (!response.ok || !data.ok) {
+      if (!response.ok || !data.ok || !data.paymentUrl) {
         setErrors(data.errors ?? {});
         setMessage(data.message ?? "Проверьте поля и отправьте заявку ещё раз");
         setStatus("error");
         return;
       }
 
-      setStatus("done");
+      window.location.assign(data.paymentUrl);
     } catch {
       setMessage("Сеть не ответила. Проверьте соединение и попробуйте ещё раз.");
       setStatus("error");
     }
-  }
-
-  if (status === "done") {
-    return (
-      <div ref={successRef} className="rounded-[28px] border border-border bg-card p-6 md:p-8" role="status">
-        <p className="font-heading text-3xl text-foreground">Заявка принята</p>
-        <p className="mt-3 text-base leading-7 text-muted-foreground">
-          Осталось оплатить 25 BYN. После успешной оплаты банк вернёт вас на сайт, и только тогда
-          откроется Telegram-канал с площадкой и временем.
-        </p>
-        <a
-          href={paymentUrl}
-          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#0d1117] px-6 text-base font-medium text-white"
-        >
-          Оплатить 25 BYN
-        </a>
-      </div>
-    );
   }
 
   return (
@@ -162,12 +137,8 @@ export function RegisterForm() {
           </p>
         ) : null}
         <Button type="submit" disabled={status === "sending"} className="h-12 rounded-full text-base">
-          {status === "sending" ? "Отправляем…" : "Перейти к оплате 25 BYN"}
+          {status === "sending" ? "Переходим к оплате…" : "Оплатить 25 BYN"}
         </Button>
-        <p className="text-sm leading-6 text-muted-foreground">
-          Сначала заявка, затем оплата на странице PayPro. Канал откроется только после
-          подтверждённой оплаты.
-        </p>
       </div>
     </form>
   );

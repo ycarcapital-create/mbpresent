@@ -23,7 +23,10 @@ export function saveRegistration(record: StoredRegistration) {
   return run;
 }
 
-export async function notifyTelegram(record: StoredRegistration) {
+const reported = new Set<string>();
+
+export async function notifyPayment(record: StoredRegistration, outcome: "paid" | "failed") {
+  if (reported.has(record.id)) return "sent" as const;
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
@@ -31,13 +34,14 @@ export async function notifyTelegram(record: StoredRegistration) {
   }
 
   const text = [
-    "<b>Новая заявка на бизнес-бранч METABOX</b>",
+    outcome === "paid"
+      ? "<b>Оплата бизнес-бранча прошла</b>"
+      : "<b>Оплата бизнес-бранча не прошла</b>",
     "",
     `<b>ФИО:</b> ${escapeTelegram(record.name)}`,
     `<b>Телефон:</b> ${escapeTelegram(record.phone)}`,
     `<b>Telegram:</b> ${record.telegram ? `@${escapeTelegram(record.telegram)}` : "не указан"}`,
     `<b>Интерес к ИИ:</b> ${record.interest ? escapeTelegram(record.interest) : "не указан"}`,
-    `<b>Время:</b> ${escapeTelegram(record.createdAt)}`,
   ].join("\n");
 
   const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -55,5 +59,6 @@ export async function notifyTelegram(record: StoredRegistration) {
     throw new Error(`Telegram responded with ${response.status}`);
   }
 
+  reported.add(record.id);
   return "sent" as const;
 }

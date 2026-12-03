@@ -1,5 +1,7 @@
 import { confirmPayment } from "@/lib/confirm-payment";
+import { clearLeadCookie } from "@/lib/lead-cookie";
 import { firstQueryValue, isPaymentToken, isTransactionUid, telegramChannelUrl } from "@/lib/paypro";
+import { reportLead } from "@/lib/report-lead";
 
 const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60 * 1000;
@@ -32,11 +34,16 @@ export async function GET(request: Request) {
   }
 
   const outcome = await confirmPayment({ token, uid });
-  if (outcome !== "paid") {
-    return Response.json({ state: outcome });
-  }
+  const response =
+    outcome === "paid"
+      ? Response.json({
+          state: "paid",
+          redirect: telegramChannelUrl(),
+        })
+      : Response.json({ state: outcome });
 
-  const channel = telegramChannelUrl();
-  if (!channel) return Response.json({ state: "paid", redirect: null });
-  return Response.json({ state: "paid", redirect: channel });
+  if ((outcome === "paid" || outcome === "failed") && (await reportLead(request, outcome))) {
+    response.headers.append("Set-Cookie", clearLeadCookie());
+  }
+  return response;
 }

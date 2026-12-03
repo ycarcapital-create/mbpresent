@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { FailedCopy, PaidWithoutChannel, PaymentPending } from "@/components/payment-pending";
-import { confirmPayment } from "@/lib/confirm-payment";
-import { firstQueryValue, isPaymentToken, isTransactionUid, telegramChannelUrl } from "@/lib/paypro";
+import { firstQueryValue, isPaymentToken, isTransactionUid } from "@/lib/paypro";
 
 export const instant = false;
 
@@ -19,19 +18,23 @@ export default async function PaymentSuccessPage({
   searchParams: Promise<Search>;
 }) {
   const params = await searchParams;
+  if (firstQueryValue(params.done) === "paid") return <PaidWithoutChannel />;
+
   const tokenValue = firstQueryValue(params.token);
   const uidValue = firstQueryValue(params.uid);
   const token = isPaymentToken(tokenValue) ? tokenValue : "";
   const uid = isTransactionUid(uidValue) ? uidValue : "";
-  const outcome = await confirmPayment({ token, uid });
 
-  if (outcome === "paid") {
-    const channel = telegramChannelUrl();
-    if (channel) redirect(channel);
-    return <PaidWithoutChannel />;
+  if (firstQueryValue(params.wait) === "1") {
+    return <PaymentPending token={token} uid={uid} />;
   }
 
-  if (outcome === "failed") return <FailedCopy />;
+  if (token || uid) {
+    const query = new URLSearchParams();
+    if (token) query.set("token", token);
+    if (uid) query.set("uid", uid);
+    redirect(`/api/payment/finish?${query.toString()}`);
+  }
 
-  return <PaymentPending token={token} uid={uid} />;
+  return <FailedCopy />;
 }

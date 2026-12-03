@@ -1,5 +1,8 @@
+import { cookies } from "next/headers";
+import { leadCookieName, sealLead } from "@/lib/lead-cookie";
+import { paymentUrl } from "@/lib/paypro";
 import { validateRegistration, type RegistrationInput } from "@/lib/registration";
-import { notifyTelegram, saveRegistration } from "@/lib/registrations-store";
+import { saveRegistration } from "@/lib/registrations-store";
 
 const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60 * 1000;
@@ -57,7 +60,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, errors: result.errors }, { status: 400 });
   }
   if (result.honeypot) {
-    return Response.json({ ok: true, notified: false });
+    return Response.json({ ok: true, paymentUrl });
   }
 
   const record = {
@@ -66,31 +69,20 @@ export async function POST(request: Request) {
     createdAt: new Date().toISOString(),
   };
 
-  let saved = false;
   try {
     await saveRegistration(record);
-    saved = true;
   } catch (error) {
     console.error("registration save failed", error instanceof Error ? error.name : "error");
   }
 
-  let notified: "sent" | "skipped" | "failed" = "skipped";
-  try {
-    notified = await notifyTelegram(record);
-  } catch (error) {
-    notified = "failed";
-    console.error("telegram notify failed", error instanceof Error ? error.message : "error");
-  }
+  const jar = await cookies();
+  jar.set(leadCookieName, sealLead(record), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 3,
+  });
 
-  if (!saved && notified !== "sent") {
-    return Response.json(
-      {
-        ok: false,
-        message: "Не удалось отправить заявку. Подождите минуту и отправьте её ещё раз.",
-      },
-      { status: 500 },
-    );
-  }
-
-  return Response.json({ ok: true, notified: notified === "sent" });
+  return Response.json({ ok: true, paymentUrl });
 }
