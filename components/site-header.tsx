@@ -8,7 +8,7 @@ const links = [
   { href: "#topics", label: "Темы" },
   { href: "#speaker", label: "Спикер" },
   { href: "#program", label: "Программа" },
-  { href: "#price", label: "Стоимость" },
+  { href: "#register", label: "Регистрация" },
 ];
 
 function ThemeToggle() {

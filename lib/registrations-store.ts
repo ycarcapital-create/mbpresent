@@ -23,10 +23,7 @@ export function saveRegistration(record: StoredRegistration) {
   return run;
 }
 
-const reported = new Set<string>();
-
-export async function notifyPayment(record: StoredRegistration, outcome: "paid" | "failed") {
-  if (reported.has(record.id)) return "sent" as const;
+export async function notifyRegistration(record: StoredRegistration) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
@@ -34,9 +31,7 @@ export async function notifyPayment(record: StoredRegistration, outcome: "paid" 
   }
 
   const text = [
-    outcome === "paid"
-      ? "<b>Оплата бизнес-бранча прошла</b>"
-      : "<b>Оплата бизнес-бранча не прошла</b>",
+    "<b>Новая регистрация на онлайн-бранч METABOX</b>",
     "",
     `<b>ФИО:</b> ${escapeTelegram(record.name)}`,
     `<b>Телефон:</b> ${escapeTelegram(record.phone)}`,
@@ -59,6 +54,5 @@ export async function notifyPayment(record: StoredRegistration, outcome: "paid" 
     throw new Error(`Telegram responded with ${response.status}`);
   }
 
-  reported.add(record.id);
   return "sent" as const;
 }

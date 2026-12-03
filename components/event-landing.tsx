@@ -76,15 +76,11 @@ const products = [
 const questions = [
   {
     q: "Где и во сколько?",
-    a: "19 декабря 2026 года, Минск. Площадку и время откроем в Telegram-канале только после успешной оплаты.",
+    a: "19 декабря 2026 года, онлайн. Время и ссылку на эфир откроем в Telegram-сообществе.",
   },
   {
-    q: "Сколько стоит?",
-    a: "25 BYN для первых 50 участников. Обычная цена — 175 BYN.",
-  },
-  {
-    q: "Как оплатить?",
-    a: "Заполните имя и телефон и нажмите «Оплатить 25 BYN» — сразу откроется страница PayPro. Telegram-канал с площадкой откроется только после успешной оплаты.",
+    q: "Как попасть?",
+    a: "Заполните имя и телефон. После регистрации сразу откроется Telegram-сообщество, там будет ссылка на встречу.",
   },
   {
     q: "Нужен ли опыт в нейросетях?",
@@ -92,7 +88,7 @@ const questions = [
   },
   {
     q: "Что будет с подарком?",
-    a: "Участников ждут новогодние подарки от организаторов. Вручим их на бранче.",
+    a: "Участников ждут новогодние подарки от организаторов. Как их получить, напишем в Telegram-сообществе.",
   },
 ];
 
@@ -119,7 +115,7 @@ export function EventLanding() {
           <div className="relative mx-auto flex min-h-[100svh] max-w-6xl items-end px-3 pt-24 pb-8 sm:items-center sm:px-5 sm:py-28">
             <div className="hero-glass w-full max-w-2xl rounded-[28px] p-5 pb-6 sm:p-8 md:p-10">
               <p className="inline-flex rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-sm text-[#3d4450] sm:px-4 sm:py-2">
-                19 декабря 2026 · Минск · бизнес-бранч
+                19 декабря 2026 · онлайн · бесплатно
               </p>
               <h1 className="mt-4 text-[1.7rem] leading-[1.08] break-words text-[#0d1117] sm:mt-6 sm:text-5xl md:text-6xl">
                 План, как зарабатывать на нейросетях в 2027 году
@@ -143,7 +139,7 @@ export function EventLanding() {
                 </a>
               </div>
               <p className="mt-4 max-w-md text-sm leading-6 text-[#3d4450]">
-                Площадку и время откроем в Telegram-канале после успешной оплаты.
+                После регистрации сразу откроется Telegram-сообщество со ссылкой на эфир.
               </p>
             </div>
           </div>
@@ -226,8 +222,8 @@ export function EventLanding() {
               <p className="text-sm text-ice">Программа</p>
               <h2 className="mt-3 text-3xl leading-tight md:text-5xl">Как пройдёт бранч</h2>
               <p className="mt-4 text-base leading-7 text-muted-foreground">
-                Часы поставим вместе с площадкой: и то и другое откроем в Telegram-канале
-                после успешной оплаты. Город — Минск, дата — 19 декабря 2026.
+                Встреча пройдёт онлайн 19 декабря 2026. Время и ссылку на эфир откроем
+                в Telegram-сообществе.
               </p>
             </div>
             <ol className="grid gap-3">
@@ -302,28 +298,17 @@ export function EventLanding() {
           </div>
         </section>
 
-        <section id="price" className="relative z-10 bg-background pt-16 pb-20 md:pt-24 md:pb-28">
-          <div className="mx-auto grid max-w-6xl items-start gap-6 px-4 sm:px-5 lg:grid-cols-2">
-            <div className="rounded-[32px] border border-border bg-[radial-gradient(circle_at_20%_0%,#a8cde2,transparent_46%),linear-gradient(165deg,#f3f3f3,#ffffff)] p-6 text-neutral-950 md:p-10 dark:bg-none dark:bg-card dark:text-foreground">
-              <p className="text-sm text-neutral-600 dark:text-muted-foreground">Участие</p>
-              <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-2">
-                <p className="text-3xl text-neutral-500 line-through">175 BYN</p>
-                <p className="font-heading text-6xl md:text-7xl">25 BYN</p>
-              </div>
-              <p className="mt-3 text-lg">для первых 50 участников</p>
-              <p className="mt-1 text-sm text-neutral-600 dark:text-muted-foreground">Дальше — 175 BYN</p>
-              <ul className="mt-8 space-y-3 text-base leading-7">
-                <li>Бизнес-бранч 19 декабря 2026 в Минске</li>
-                <li>Три темы: монетизация, инструменты, старт для новичков</li>
-                <li>Презентация продуктов METABOX</li>
-                <li>Новогодний подарок от организаторов</li>
-                <li>Площадка и время — в Telegram-канале после успешной оплаты</li>
-              </ul>
+        <section id="register" className="relative z-10 bg-background pt-16 pb-20 md:pt-24 md:pb-28">
+          <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 sm:px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="text-sm text-ice">Регистрация</p>
+              <h2 className="mt-3 text-4xl leading-tight md:text-5xl">Бесплатное место на онлайн-встрече</h2>
+              <p className="mt-4 max-w-md text-base leading-7 text-muted-foreground">
+                Имя и телефон. После отправки сразу откроется Telegram-сообщество: там время
+                и ссылка на эфир 19 декабря 2026.
+              </p>
             </div>
-            <div id="register">
-              <h2 className="mb-4 text-3xl md:text-4xl">Заявка на место</h2>
-              <RegisterForm />
-            </div>
+            <RegisterForm />
           </div>
         </section>
 
@@ -359,7 +344,7 @@ export function EventLanding() {
               Зарегистрироваться на платформе
             </a>
             <p className="mt-2 max-w-sm text-sm leading-6 text-white/70">
-              Платформа цифровых продуктов. Бизнес-бранч 19 декабря 2026, Минск.
+              Платформа цифровых продуктов. Онлайн-бранч 19 декабря 2026.
             </p>
           </div>
           <div className="rounded-3xl bg-black px-4 py-3">

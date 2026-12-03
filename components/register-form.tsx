@@ -36,17 +36,17 @@ export function RegisterForm() {
         ok?: boolean;
         message?: string;
         errors?: FieldErrors;
-        paymentUrl?: string;
+        communityUrl?: string;
       };
 
-      if (!response.ok || !data.ok || !data.paymentUrl) {
+      if (!response.ok || !data.ok || !data.communityUrl) {
         setErrors(data.errors ?? {});
         setMessage(data.message ?? "Проверьте поля и отправьте заявку ещё раз");
         setStatus("error");
         return;
       }
 
-      window.location.assign(data.paymentUrl);
+      window.location.assign(data.communityUrl);
     } catch {
       setMessage("Сеть не ответила. Проверьте соединение и попробуйте ещё раз.");
       setStatus("error");
@@ -137,7 +137,7 @@ export function RegisterForm() {
           </p>
         ) : null}
         <Button type="submit" disabled={status === "sending"} className="h-12 rounded-full text-base">
-          {status === "sending" ? "Переходим к оплате…" : "Оплатить 25 BYN"}
+          {status === "sending" ? "Открываем сообщество…" : "Зарегистрироваться"}
         </Button>
       </div>
     </form>
